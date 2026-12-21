@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}{{ t('admin_panel') }} — BookSwap{% endblock %}{% block content %}
+<h1>{{ t('admin_panel') }}</h1>
+<div class="panel"><h2>{{ t('add_book') }}</h2><form method="post" action="/admin/books" class="form-grid">
+<label>{{ t('book_title') }}<input name="title" required></label><label>{{ t('author') }}<input name="author" required></label>
+<label>{{ t('category') }}<select name="category_id">{% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label>
+<label>{{ t('condition') }}<select name="condition"><option>Отличное</option><option selected>Хорошее</option><option>Удовлетворительное</option></select></label>
+<label>{{ t('price') }}<input name="estimated_value" type="number" min="0" value="0"></label><label>{{ t('image') }}<input name="image_url" type="url"></label>
+<label class="full">{{ t('description') }}<textarea name="description"></textarea></label><button>{{ t('add_book') }}</button></form></div>
+<h2>{{ t('books_manage') }}</h2>{% for b in books %}<div class="admin-row"><img src="{{ b.image_url or '/static/covers/default.svg' }}" onerror="this.onerror=null;this.src='/static/covers/default.svg'" alt=""><form method="post" action="/admin/books/{{ b.id }}/edit" class="form-grid compact">
+<label>{{ t('book_title') }}<input name="title" value="{{ b.title }}" required></label><label>{{ t('author') }}<input name="author" value="{{ b.author }}" required></label>
+<label>{{ t('category') }}<select name="category_id">{% for c in categories %}<option value="{{ c.id }}" {% if c.id == b.category_id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+<label>{{ t('condition') }}<input name="condition" value="{{ b.condition }}"></label><label>{{ t('price') }}<input name="estimated_value" type="number" min="0" value="{{ b.estimated_value }}"></label><label>{{ t('image') }}<input name="image_url" value="{{ b.image_url or '' }}"></label>
+<label class="full">{{ t('description') }}<textarea name="description">{{ b.description }}</textarea></label><button>{{ t('save') }}</button></form><form method="post" action="/admin/books/{{ b.id }}/delete" onsubmit="return confirm('{{ t('confirm_delete_book') }}')"><button class="danger">{{ t('delete') }}</button></form></div>{% endfor %}
+<div class="panel"><h2>{{ t('categories_manage') }}</h2><form method="post" action="/admin/categories" class="filters"><input name="name" placeholder="{{ t('category_name') }}" required><input name="description" placeholder="{{ t('category_description') }}"><button>{{ t('add_category') }}</button></form>
+{% for c in categories %}<div class="list-row"><form method="post" action="/admin/categories/{{ c.id }}/edit" class="filters"><input name="name" value="{{ c.name }}" required><input name="description" value="{{ c.description or '' }}"><button>{{ t('save') }}</button></form><form method="post" action="/admin/categories/{{ c.id }}/delete" onsubmit="return confirm('{{ t('confirm_delete_category') }}')"><button class="danger">{{ t('delete') }}</button></form></div>{% endfor %}</div>
+{% endblock %}
