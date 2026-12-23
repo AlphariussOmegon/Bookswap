@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ t('catalog') }} — BookSwap{% endblock %}
+{% block content %}
+<section class="intro"><h1>{{ t('welcome') }}</h1><p>{{ t('intro') }}</p></section>
+<form class="filters" method="get" action="/">
+    <input name="q" value="{{ q }}" placeholder="{{ t('search_placeholder') }}">
+    <select name="category_id"><option value="">{{ t('all_categories') }}</option>{% for c in categories %}<option value="{{ c.id }}" {% if category_id == c.id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select>
+    <button type="submit">{{ t('search') }}</button>
+</form>
+<h2>{{ t('catalog') }}</h2>
+<div class="book-grid">
+{% for b in books %}<div class="book-card">
+    <a href="/book/{{ b.id }}" class="cover"><img src="{{ b.image_url or '/static/covers/default.svg' }}" alt="{{ b.title }}" onerror="this.onerror=null;this.src='/static/covers/default.svg'"></a>
+    <div class="book-info"><p><b>{{ b.title }}</b></p><p>{{ t('author') }}: {{ b.author }}</p><p>{{ t('category') }}: {{ b.category.name }}</p>
+        <p>{{ t('condition') }}: {{ b.condition }}</p><p>{{ t('value') }}: {{ "%.0f"|format(b.estimated_value) }} ₸</p>
+        <a href="/book/{{ b.id }}">{{ t('open_book') }}</a>
+        {% if current_user %}<form method="post" action="/wishlist/toggle/{{ b.id }}" class="inline-form"><button class="small-button outline">{{ t('remove_wishlist') if b.id in wishlist_ids else t('add_wishlist') }}</button></form>{% endif %}
+    </div></div>
+{% else %}<p>{{ t('no_books') }}</p>{% endfor %}
+</div>
+<div class="pagination">
+    <div>{% if has_previous %}<a class="page-link" href="/?page={{ page-1 }}{% if q %}&q={{ q|urlencode }}{% endif %}{% if category_id %}&category_id={{ category_id }}{% endif %}">← {{ t('previous') }}</a>{% endif %}</div>
+    <span>{{ page }}</span>
+    <div>{% if has_next %}<a class="page-link" href="/?page={{ page+1 }}{% if q %}&q={{ q|urlencode }}{% endif %}{% if category_id %}&category_id={{ category_id }}{% endif %}">{{ t('next') }} →</a>{% endif %}</div>
+</div>
+{% endblock %}

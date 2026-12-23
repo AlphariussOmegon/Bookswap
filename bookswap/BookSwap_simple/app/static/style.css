@@ -1,0 +1,532 @@
+/* Простые стили для учебного проекта BookSwap */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #eaf2f8;
+    color: #222;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+a {
+    color: #245b91;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+header {
+    background: #ffffff;
+    border-bottom: 1px solid #cccccc;
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+header h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+nav, .account {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+main {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 0 20px 35px;
+    min-height: 70vh;
+}
+
+.intro, .panel {
+    background: white;
+    border: 1px solid #cccccc;
+    padding: 20px;
+    margin-bottom: 22px;
+}
+
+.intro h1 {
+    margin-top: 0;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+input, select, textarea {
+    padding: 10px;
+    border: 1px solid #aaaaaa;
+    border-radius: 3px;
+    font: inherit;
+    background: white;
+}
+
+.filters input {
+    flex: 1;
+    min-width: 200px;
+}
+
+button {
+    padding: 10px 16px;
+    background: #3976a8;
+    color: white;
+    border: 0;
+    border-radius: 3px;
+    cursor: pointer;
+    font: inherit;
+}
+
+button:hover {
+    background: #285b84;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.book-card {
+    background: white;
+    border: 1px solid #cccccc;
+}
+
+.cover {
+    height: 170px;
+    background: #e5e5e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    overflow: hidden;
+}
+
+.cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.book-info {
+    padding: 12px;
+}
+
+.book-info p {
+    margin: 7px 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.form-grid label, .stack label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-grid input, .form-grid select, .form-grid textarea {
+    width: 100%;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.form-wrap {
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 22px;
+    background: white;
+    border: 1px solid #cccccc;
+}
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.detail {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 25px;
+    background: white;
+    padding: 20px;
+}
+
+.detail-cover {
+    height: 350px;
+    background: #e5e5e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+    overflow: hidden;
+}
+
+.detail-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.detail-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    margin: 25px 0;
+}
+
+.list-row {
+    background: white;
+    border: 1px solid #cccccc;
+    padding: 15px;
+    margin: 10px 0;
+}
+
+footer {
+    text-align: center;
+    background: white;
+    border-top: 1px solid #cccccc;
+    padding: 18px;
+    color: #555555;
+}
+
+@media (max-width: 700px) {
+    .book-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .detail {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 450px) {
+    .book-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.account-status { color: #555; font-size: 13px; }
+.language { margin-left: 5px; font-size: 13px; }
+.cover { display: flex; height: 210px; background: #e5e5e5; align-items: center; justify-content: center; overflow: hidden; }
+.cover img { width: 100%; height: 100%; object-fit: contain; }
+.detail-cover img { width: 100%; height: 100%; object-fit: contain; }
+.inline-form { margin-top: 8px; }
+.small-button { padding: 6px 9px; font-size: 13px; }
+.outline { background: #fff; color: #3976a8; border: 1px solid #3976a8; }
+.danger { background: #a94442; }
+.page-link { display: inline-block; padding: 9px 14px; border: 1px solid #3976a8; border-radius: 3px; background: #fff; }
+.review { padding: 12px 0; border-top: 1px solid #ddd; }
+.stars { color: #d49b18; }
+.admin-row { display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; gap: 12px; align-items: start; background: #fff; border: 1px solid #ccc; padding: 12px; margin: 10px 0; }
+.admin-row > img { width: 90px; height: 125px; object-fit: contain; background: #eee; }
+.compact { gap: 8px; }
+.compact input, .compact select, .compact textarea { min-width: 0; width: 100%; }
+.error { color: #a94442; }
+@media (max-width: 700px) { .admin-row { grid-template-columns: 1fr; } .admin-row > img { width: 80px; height: 110px; } }
+
+/* Отображение обложек книг */
+.cover img, .detail-cover img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.cover { background: #f1edf2; }
+
+
+/* BookSwap — лёгкий элегантный дизайн */
+:root {
+    --page: #f6f7f5;
+    --surface: #ffffff;
+    --surface-soft: #fbfaf7;
+    --ink: #28332f;
+    --muted: #718078;
+    --line: #e4e9e4;
+    --green: #557b68;
+    --green-dark: #416451;
+    --green-soft: #edf4ef;
+    --accent: #c58b58;
+    --danger: #b85c55;
+    --shadow: 0 8px 24px rgba(39, 57, 46, .055);
+}
+body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.55;
+}
+a { color: var(--green-dark); transition: color .18s ease; }
+a:hover { color: var(--accent); text-decoration: none; }
+header {
+    background: rgba(255,255,255,.96);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 12px rgba(40,51,47,.035);
+}
+.header-inner { max-width: 1180px; padding: 15px 24px; gap: 18px; }
+header h2 { font-size: 25px; letter-spacing: -.7px; }
+header h2 a { color: var(--green-dark); }
+nav, .account { align-items: center; gap: 8px; }
+.main-nav a, .account > a, .language a {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 8px 11px; border-radius: 9px; color: #53635a;
+    font-size: 14px; font-weight: 600;
+}
+.main-nav a:hover, .account > a:hover, .language a:hover {
+    background: var(--green-soft); color: var(--green-dark);
+}
+.account { gap: 5px; }
+.account-status {
+    color: var(--muted); font-size: 13px; padding: 7px 10px;
+    background: var(--surface-soft); border: 1px solid var(--line); border-radius: 9px;
+}
+main { max-width: 1180px; margin: 30px auto; padding: 0 24px 48px; }
+.intro, .panel, .form-wrap {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 15px;
+    padding: 25px; margin-bottom: 24px; box-shadow: var(--shadow);
+}
+.intro { background: linear-gradient(115deg, #fff 0%, #f3f7f2 100%); }
+.intro h1 { margin: 0 0 8px; font-size: clamp(25px, 3vw, 34px); letter-spacing: -.8px; }
+.intro p { margin: 0; color: var(--muted); max-width: 720px; }
+h1, h2, h3 { color: #2d3c34; line-height: 1.25; }
+h2 { letter-spacing: -.35px; }
+.filters {
+    align-items: center; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 13px; padding: 13px; margin: 20px 0 28px; box-shadow: var(--shadow);
+}
+input, select, textarea {
+    padding: 11px 13px; border: 1px solid #dce4dc; border-radius: 9px;
+    color: var(--ink); background: #fff; outline: none; transition: border .18s, box-shadow .18s;
+}
+input:focus, select:focus, textarea:focus {
+    border-color: #91ad9b; box-shadow: 0 0 0 3px rgba(85,123,104,.12);
+}
+button {
+    padding: 10px 17px; border-radius: 9px; background: var(--green);
+    font-weight: 600; box-shadow: 0 2px 5px rgba(65,100,81,.12);
+    transition: background .18s, transform .18s, box-shadow .18s;
+}
+button:hover { background: var(--green-dark); transform: translateY(-1px); }
+button:active { transform: translateY(0); }
+.outline { background: #fff; color: var(--green-dark); border: 1px solid #b9cbbd; box-shadow: none; }
+.outline:hover { background: var(--green-soft); color: var(--green-dark); }
+.danger { background: var(--danger); }
+.book-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.book-card {
+    overflow: hidden; border: 1px solid var(--line); border-radius: 13px;
+    background: var(--surface); box-shadow: var(--shadow);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.book-card:hover { transform: translateY(-3px); box-shadow: 0 13px 28px rgba(39,57,46,.10); }
+.cover { height: 235px; background: #f0f2ee; padding: 12px; }
+.cover img { border-radius: 5px; }
+.book-info { padding: 16px 17px 18px; }
+.book-info p { margin: 6px 0; color: #68766e; font-size: 14px; }
+.book-info p:first-child { color: var(--ink); font-size: 16px; line-height: 1.4; }
+.book-info a:not(.cover) { font-weight: 600; }
+.inline-form { margin-top: 12px; }
+.small-button { padding: 7px 11px; border-radius: 8px; }
+.detail {
+    border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow);
+    gap: 30px; padding: 25px;
+}
+.detail-cover { background: #f0f2ee; border-radius: 11px; padding: 12px; }
+.detail-cover img { border-radius: 5px; }
+.detail-facts { color: var(--muted); }
+.form-wrap { max-width: 500px; }
+.form-grid { gap: 17px; }
+.stack { gap: 16px; }
+.list-row, .admin-row {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 17px; margin: 12px 0; box-shadow: 0 3px 12px rgba(39,57,46,.035);
+}
+.admin-row > img { border-radius: 7px; background: #f0f2ee; }
+.pagination { align-items: center; gap: 12px; }
+.page-link {
+    border: 1px solid #cbd9ce; border-radius: 9px; background: #fff;
+    color: var(--green-dark); font-weight: 600; box-shadow: 0 2px 7px rgba(39,57,46,.04);
+}
+.page-link:hover { background: var(--green-soft); text-decoration: none; }
+.review { border-color: var(--line); }
+footer { background: #fff; border-top: 1px solid var(--line); color: var(--muted); }
+.error { color: var(--danger); }
+@media (max-width: 850px) {
+    .header-inner { align-items: flex-start; }
+    .main-nav { order: 3; width: 100%; }
+    .account { margin-left: auto; }
+    .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+    .header-inner { padding: 13px 16px; }
+    .account { width: 100%; margin-left: 0; flex-wrap: wrap; }
+    .account-status { width: 100%; }
+    nav.main-nav { gap: 3px; }
+    .main-nav a { padding: 7px 8px; font-size: 13px; }
+    main { margin: 20px auto; padding: 0 15px 35px; }
+    .intro, .panel, .form-wrap { padding: 18px; }
+    .book-grid { grid-template-columns: 1fr; }
+    .cover { height: 250px; }
+}
+
+/* Subtle geometric background */
+
+body {
+    background: #E0F2E9;
+}
+.book-card .cover img,.detail-cover img,.admin-row img{display:block;width:100%;height:100%;object-fit:contain}
+.book-card .cover{display:flex;align-items:center;justify-content:center;min-height:235px;background:#f0f2ee;overflow:hidden}
+
+
+
+
+
+/* Исправление расположения кнопок BookSwap */
+
+/* Общий стиль кнопок */
+button,
+.page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 15px;
+    margin: 3px 0;
+    border-radius: 8px;
+    box-sizing: border-box;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.4;
+}
+
+/* Кнопки внутри карточек книг */
+.book-info {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+}
+
+.book-info button,
+.book-info .page-link {
+    width: 100%;
+    margin: 0;
+}
+
+/* Формы с кнопками */
+.inline-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.inline-form button {
+    margin: 0;
+}
+
+/* Кнопки в панели администратора */
+.admin-row {
+    min-width: 0;
+}
+
+.admin-row form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Кнопки переключения страниц */
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Кнопки в шапке сайта */
+.header-inner nav,
+.header-inner .account {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Адаптация для телефонов */
+@media (max-width: 600px) {
+    .inline-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .inline-form button {
+        width: 100%;
+    }
+
+    .pagination {
+        justify-content: center;
+    }
+}
+
+
+
+
+/* Отступ между надписями и полями заполнения */
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Дополнительное расстояние для полей */
+label input,
+label textarea,
+label select {
+    margin-top: 4px;
+}
+
+
+

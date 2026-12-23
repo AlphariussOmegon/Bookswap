@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BookSwap{% endblock %}</title><link rel="stylesheet" href="/static/style.css?v=light3">
+</head>
+<body>
+<header><div class="header-inner">
+    <h2><a href="/">BookSwap</a></h2>
+    <nav class="main-nav">
+        <a href="/">{{ t('home') }}</a>
+        {% if current_user %}
+            <a href="/my-books">{{ t('my_books') }}</a>
+            <a href="/cart">{{ t('cart') }}</a>
+            <a href="/requests">{{ t('requests') }}</a>
+            <a href="/wishlist">{{ t('wishlist') }}</a>
+            {% if current_user.role == 'admin' %}<a href="/admin">{{ t('admin') }}</a>{% endif %}
+        {% endif %}
+    </nav>
+    <div class="account">
+        <span class="account-status">{% if current_user %}{{ t('signed_in') }} <b>{{ current_user.username }}</b> · {{ t('administrator') if current_user.role == 'admin' else t('buyer') }}{% else %}{{ t('guest') }}{% endif %}</span>
+        {% if current_user %}<a href="/logout">{{ t('logout') }}</a>{% else %}<a href="/login">{{ t('login') }}</a><a href="/register">{{ t('register') }}</a>{% endif %}
+        <span class="language"><a href="/language/ru">RU</a> | <a href="/language/en">EN</a></span>
+    </div>
+</div></header>
+<main>{% block content %}{% endblock %}</main>
+</body></html>

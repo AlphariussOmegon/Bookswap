@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{{ t('my_books') }} — BookSwap{% endblock %}{% block content %}
+<h1>{{ t('my_books') }}</h1><p>{{ t('my_books_intro') }}</p>
+<div class="panel"><h2>{{ t('add_book') }}</h2><form method="post" action="/my-books" class="form-grid">
+<label>{{ t('book_title') }}<input name="title" required></label><label>{{ t('author') }}<input name="author" required></label>
+<label>{{ t('category') }}<select name="category_id" required>{% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label>
+<label>{{ t('condition') }}<select name="condition"><option>Отличное</option><option selected>Хорошее</option><option>Удовлетворительное</option></select></label>
+<label>{{ t('price') }}<input type="number" name="estimated_value" min="0" value="0"></label><label>{{ t('image') }}<input name="image_url" type="url" placeholder="https://example.com/book.jpg"></label>
+<label class="full">{{ t('description') }}<textarea name="description"></textarea></label><button>{{ t('add_book') }}</button></form></div>
+<h2>{{ t('added_by_me') }}</h2><div class="book-grid">{% for b in books %}<div class="book-card"><div class="cover"><img src="{{ b.image_url or '/static/covers/default.svg' }}" alt="{{ b.title }}" onerror="this.onerror=null;this.src='/static/covers/default.svg'"></div><div class="book-info"><b>{{ b.title }}</b><p>{{ t('author') }}: {{ b.author }}</p><p>{{ t('condition') }}: {{ b.condition }}</p><p>{{ t('status') }}: {{ t('available_status') if b.is_available else t('unavailable_status') }}</p></div></div>{% else %}<p>{{ t('no_my_books') }}</p>{% endfor %}</div>
+{% endblock %}
