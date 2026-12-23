@@ -1,4 +1,0 @@
-{% extends "base.html" %}{% block title %}{{ t('cart') }} — BookSwap{% endblock %}{% block content %}
-<h1>{{ t('cart') }}</h1><p>Выберите книги, владельцам которых хотите отправить заявку на обмен.</p>
-<div class="list-panel">{% for item in items %}<div class="list-row"><div><b>{{ item.book.title }}</b><p>{{ item.book.author }} · {{ item.book.owner.username }}</p></div><form method="post" action="/cart/remove/{{ item.book_id }}"><button class="outline">{{ t('delete') }}</button></form></div>{% else %}<p>{{ t('empty_cart') }}</p>{% endfor %}</div>
-{% if items %}<form method="post" action="/cart/checkout"><button>{{ t('checkout') }}</button></form>{% endif %}{% endblock %}
